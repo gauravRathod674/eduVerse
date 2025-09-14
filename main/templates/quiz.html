@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block start %}
+<style>
+    /* Color palette */
+    :root {
+        --primary-color: #FDFEFE; /* Light background */
+        --secondary-color: #DFE4F9; /* Light lavender-blue */
+        --accent-color: #6F47E5; /* Purple */
+        --text-color-dark: #333333; /* Dark text */
+        --correct-color: #4CAF50; /* Green for correct answers */
+        --incorrect-color: #F44336; /* Red for incorrect answers */
+    }
+
+    /* Main container */
+    .container {
+        width: 90%;
+        margin: auto;
+        max-width: 1200px;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: var(--accent-color);
+        margin-bottom: 1.5rem;
+    }
+
+    /* Quiz card layout */
+    .quiz-card {
+        background-color: var(--secondary-color);
+        border-left: 5px solid var(--accent-color);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 1.5rem;
+        color: var(--text-color-dark);
+    }
+
+    .option {
+        margin: 0.5rem 0;
+        padding: 10px;
+        background-color: transparent;
+        border: 1px solid var(--accent-color);
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .option:hover {
+        background-color: rgba(111, 71, 229, 0.1);
+    }
+
+    .option.correct {
+        background-color: var(--correct-color);
+        color: white;
+    }
+
+    .option.incorrect {
+        background-color: var(--incorrect-color);
+        color: white;
+    }
+
+    /* Correct answer display */
+    .correct-answer {
+        display: none;
+        margin-top: 10px;
+        color: var(--correct-color);
+        font-size:larger;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .quiz-card {
+            width: 95%;
+        }
+    }
+
+    .pagination {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .pagination a {
+        padding: 8px 16px;
+        margin: 0 5px;
+        border: 1px solid var(--accent-color);
+        border-radius: 4px;
+        color: var(--accent-color);
+        text-decoration: none;
+    }
+
+    .pagination a:hover {
+        background-color: rgba(111, 71, 229, 0.1);
+    }
+
+    .pagination .current {
+        padding: 8px 16px;
+        margin: 0 5px;
+        border: 1px solid var(--accent-color);
+        border-radius: 4px;
+        background-color: var(--accent-color);
+        color: white;
+    }
+</style>
+
+<div class="container">
+    <h2>LIS Quiz</h2>
+    <div class="content-grid">
+        {% for quiz in page_obj %}
+        <div class="quiz-card">
+            <h3>{{ quiz.question }}</h3>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this, '{{ quiz.correct_answer }}', 'A')">
+                    Option A: {{ quiz.option_a }}
+                </div>
+                <div class="option" onclick="checkAnswer(this, '{{ quiz.correct_answer }}', 'B')">
+                    Option B: {{ quiz.option_b }}
+                </div>
+                <div class="option" onclick="checkAnswer(this, '{{ quiz.correct_answer }}', 'C')">
+                    Option C: {{ quiz.option_c }}
+                </div>
+                <div class="option" onclick="checkAnswer(this, '{{ quiz.correct_answer }}', 'D')">
+                    Option D: {{ quiz.option_d }}
+                </div>
+            </div>
+            <div class="correct-answer">
+                Correct Answer: Option {{ quiz.correct_answer }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination controls -->
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">&laquo; first</a>
+                <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+</div>
+
+<script>
+    function checkAnswer(selectedOption, correctAnswer, selectedLabel) {
+        // Reset styles for all options in this quiz card
+        const options = selectedOption.parentElement.querySelectorAll('.option');
+        options.forEach(option => {
+            option.classList.remove('correct', 'incorrect');
+            option.style.pointerEvents = 'none'; // Disable further clicks
+        });
+
+        // Check the selected answer based on label (A, B, C, D)
+        if (selectedLabel === correctAnswer) {
+            selectedOption.classList.add('correct'); // Add correct class
+        } else {
+            selectedOption.classList.add('incorrect'); // Add incorrect class
+            // Show the correct answer message
+            const correctAnswerElement = selectedOption.closest('.quiz-card').querySelector('.correct-answer');
+            correctAnswerElement.style.display = 'block';
+
+            // Find the correct option to highlight it
+            options.forEach(option => {
+                const optionLabel = option.textContent.charAt(7); // Assuming "Option X: ..."
+                if (optionLabel === correctAnswer) {
+                    option.classList.add('correct'); // Highlight correct option
+                }
+            });
+        }
+    }
+</script>
+{% endblock %}

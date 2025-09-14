@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block start %}
+<style>
+    /* Color palette */
+    :root {
+        --primary-color: #FDFEFE; /* Light background */
+        --secondary-color: #DFE4F9; /* Light lavender-blue */
+        --accent-color: #6F47E5; /* Purple */
+        --text-color-dark: #333333; /* Dark text */
+    }
+
+    /* Main container */
+    .container {
+        width: 90%;
+        margin: auto;
+        max-width: 1200px;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: var(--accent-color);
+        margin-bottom: 1.5rem;
+    }
+
+    /* Search form styles */
+    .search-form {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .search-form input {
+        padding: 10px;
+        width: 300px;
+        border: 1px solid var(--accent-color);
+        border-radius: 20px;
+        font-size: 1rem;
+    }
+
+    .search-form button {
+        padding: 10px;
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    /* Content grid layout */
+    .content-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    /* Individual content card */
+    .content-card {
+        width: 90%;
+        background-color: var(--secondary-color);
+        border-left: 5px solid var(--accent-color);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        color: var(--text-color-dark);
+        font-size: 1rem;
+        line-height: 1.6;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .content-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .content-card h3 {
+        font-size: 1.4rem;
+        color: var(--accent-color);
+        margin: 0;
+    }
+
+    .upside-down-toggle {
+        cursor: pointer;
+        font-size: 1.4rem;
+        transition: transform 0.3s ease;
+        color: var(--accent-color);
+    }
+
+    .content-card p {
+        text-align: justify;
+        margin: 0.5rem 0;
+        display: none;
+    }
+
+    /* Pagination styles */
+    .pagination {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .pagination a {
+        padding: 8px 16px;
+        margin: 0 5px;
+        border: 1px solid var(--accent-color);
+        border-radius: 4px;
+        color: var(--accent-color);
+        text-decoration: none;
+    }
+
+    .pagination a:hover {
+        background-color: rgba(111, 71, 229, 0.1);
+    }
+
+    .pagination .current {
+        padding: 8px 16px;
+        margin: 0 5px;
+        border: 1px solid var(--accent-color);
+        border-radius: 4px;
+        background-color: var(--accent-color);
+        color: white;
+    }
+</style>
+
+<div class="container">
+    <h2>Short Content</h2>
+
+    <!-- Search form -->
+    <div class="search-form">
+        <form method="GET" action="{% url 'short_content' %}">
+            <input type="text" name="search" value="{{ search_query }}" placeholder="Search..." required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="content-grid">
+        {% for content in page_obj %}
+        <div class="content-card" onclick="toggleContent(this)">
+            <div class="content-card-header">
+                <h3 class="{% if search_query in content.title %}highlight{% endif %}">{{ content.title }}</h3>
+                <span class="upside-down-toggle">&#9660;</span>
+            </div>
+            <p>{{ content.content|linebreaks }}</p>
+        </div>
+        {% empty %}
+        <p>No short content found for "{{ search_query }}"</p>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination controls -->
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page=1&search={{ search_query }}">&laquo; first</a>
+                <a href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}">previous</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&search={{ search_query }}">next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search_query }}">last &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+</div>
+
+<script>
+    function toggleContent(card) {
+        const paragraphs = card.querySelectorAll('p');
+        const toggleIcon = card.querySelector('.upside-down-toggle');
+
+        paragraphs.forEach(p => {
+            if (p.style.display === 'none' || p.style.display === '') {
+                p.style.display = 'block';
+                toggleIcon.innerHTML = '&#9650;';
+                toggleIcon.style.transform = 'rotate(180deg)';
+            } else {
+                p.style.display = 'none';
+                toggleIcon.innerHTML = '&#9660;';
+                toggleIcon.style.transform = 'rotate(0deg)';
+            }
+        });
+    }
+</script>
+
+{% endblock %}

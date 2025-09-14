@@ -1,0 +1,544 @@
+{% extends 'base.html' %}
+{% block start %}
+<style>
+    /* Defined color palette */
+    :root {
+        --primary-color: #FDFEFE;
+        /* White */
+        --secondary-color: #DFE4F9;
+        /* Light lavender-blue */
+        --accent-color: #6F47E5;
+        /* Purple */
+        --text-color-dark: #333333;
+        /* Dark text color */
+    }
+
+    .container {
+        width: 80%;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: var(--primary-color);
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        font-family: "Poppins", sans-serif;
+    }
+
+    .intro-section {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .intro-section h1 {
+        font-size: 2.5em;
+        color: var(--accent-color);
+        margin-bottom: 10px;
+    }
+
+    .intro-section p {
+        font-size: 1.2em;
+        color: var(--text-color-dark);
+        margin: 10px 0;
+    }
+
+    .features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: space-between;
+    }
+
+    .feature {
+        flex: 1 1 calc(33% - 20px);
+        background-color: var(--secondary-color);
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .feature:hover {
+        transform: translateY(-5px);
+        background-color: #d0d9f9;
+        color: var(--primary-color);
+    }
+
+    .feature h3 {
+        font-size: 1.3em;
+        color: var(--accent-color);
+        margin-bottom: 10px;
+    }
+
+    .feature p {
+        font-size: 1em;
+        color: var(--text-color-dark);
+    }
+
+    .news-card {
+        width: 80%;
+        background-color: var(--secondary-color);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 0 auto 20px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .news-card h2 {
+        font-size: 1.5em;
+        color: var(--accent-color);
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .news-content {
+        height: 80px;
+        /* Controls the visible height of the news ticker */
+        overflow: hidden;
+        position: relative;
+    }
+
+    .news-items {
+        position: absolute;
+        width: 100%;
+        animation: scrollNews 10s linear infinite;
+    }
+
+    .news-item {
+        font-size: 1em;
+        color: var(--text-color-dark);
+        padding: 5px 0;
+        text-align: center;
+    }
+
+    @keyframes scrollNews {
+        0% {
+            transform: translateY(0);
+        }
+
+        100% {
+            transform: translateY(-100%);
+        }
+    }
+
+    .cta-section {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .cta-button {
+        background-color: var(--accent-color);
+        color: var(--primary-color);
+        padding: 12px 28px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .cta-button:hover {
+        background-color: #5439b3;
+    }
+
+    @media (max-width: 768px) {
+        .features {
+            flex-direction: column;
+        }
+
+        .feature {
+            flex: 1 1 100%;
+        }
+    }
+
+    .search-form {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .search-form input {
+        padding: 10px;
+        width: 300px;
+        border: 1px solid var(--accent-color);
+        border-radius: 20px;
+        font-size: 1rem;
+    }
+
+    .search-form button {
+        padding: 10px;
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    .result-section {
+        margin : 0 auto;
+        width: 50%;
+        background-color: var(--primary-color);
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .result-section h3 {
+        font-size: 1.5em;
+        color: var(--accent-color);
+        margin-bottom: 10px;
+    }
+
+    .result-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: var(--secondary-color);
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .result-item h4,p{
+        font-size: 1.2em;
+        color: var(--accent-color);
+        margin: 0;
+    }
+
+    .view-button {
+        background-color: var(--accent-color);
+        color: white;
+        padding: 6px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9em;
+        transition: background-color 0.3s;
+    }
+
+    .view-button:hover {
+        background-color: #5439b3;
+    }
+
+    .options-container {
+        margin-left: 20px;
+    }
+
+    .options-container p {
+        margin: 5px 0;
+        color: var(--text-color-dark);
+    }
+
+    
+    /* Content grid layout */
+    .content-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    /* Individual content card */
+    .content-card {
+        width: 90%;
+        background-color: var(--secondary-color);
+        border-left: 5px solid var(--accent-color);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        color: var(--text-color-dark);
+        font-size: 1rem;
+        line-height: 1.6;
+        cursor: pointer; /* Change cursor to pointer */
+        display: flex;
+        flex-direction: column; /* Column layout for title and content */
+    }
+
+    .content-card-header {
+        display: flex; /* Use flexbox for the header */
+        justify-content: space-between; /* Space between title and toggle */
+        align-items: center; /* Center vertically */
+    }
+
+    .content-card h3 {
+        font-size: 1.4rem;
+        color: var(--accent-color);
+        margin: 0; /* Remove bottom margin */
+    }
+
+    .upside-down-toggle {
+        cursor: pointer; /* Change cursor to pointer */
+        font-size: 1.4rem; /* Size of the toggle */
+        transition: transform 0.3s ease; /* Transition for rotation */
+        color: var(--accent-color);
+    }
+
+    .content-card p {
+        text-align: justify; /* Justify text for better readability */
+        margin: 0.5rem 0; /* Margin between paragraphs */
+        display: none; /* Initially hide the paragraph */
+    }
+    .content-grid   h3, .result-section h3 {
+        text-align: center;
+        color: var(--accent-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .quiz-card {
+        background-color: var(--secondary-color);
+        border-left: 5px solid var(--accent-color);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 1.5rem;
+        color: var(--text-color-dark);
+    }
+
+    .option {
+        margin: 0.5rem 0;
+        padding: 10px;
+        background-color: transparent;
+        border: 1px solid var(--accent-color);
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .option:hover {
+        background-color: rgba(111, 71, 229, 0.1);
+    }
+
+    .option.correct {
+        background-color: var(--correct-color);
+        color: green;
+    }
+
+    .option.incorrect {
+        background-color: var(--incorrect-color);
+        color: red;
+    }
+
+    .correct-answer {
+        display: none;
+        margin-top: 10px;
+        color: var(--correct-color);
+    }
+</style>
+
+<div class="container">
+    <!-- Search form -->
+    <div class="search-form">
+        <form method="GET" action="{% url 'home_page' %}">
+            <input type="text" name="search" value="{{ search_query }}" placeholder="Search..." required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    {% if query == "" %} 
+
+    {% elif query %}
+    <h2 style="text-align: center;">Search Results for "{{ query }}"</h2>
+
+    <div class="search-results-container">
+        {% if results.net_papers or results.gset_papers or results.competitive_exams %}
+        <div class="result-section">
+            <h3>Question Papers</h3>
+            {% for paper in results.net_papers %}
+            <div class="result-item">
+                <h4>{{ paper.title }}</h4>
+                <a href="{% url 'net_pdf_viewer' paper.id %}" class="view-button" target="_blank">View</a>
+            </div>
+            {% endfor %}
+            {% for paper in results.gset_papers %}
+            <div class="result-item">
+                <h4>{{ paper.title }}</h4>
+                <a href="{% url 'GSET_pdf_viewer' paper.id %}" class="view-button" target="_blank">View</a>
+            </div>
+            {% endfor %}
+            {% for paper in results.competitive_exams %}
+            <div class="result-item">
+                <h4>{{ paper.title }}</h4>
+                <a href="{% url 'Competitive_pdf_viewer' paper.id %}" class="view-button" target="_blank">View</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if results.short_contents %}
+        <div class="content-grid">
+            <h3>Short Content</h3>
+            {% for content in results.short_contents %}
+            <div class="content-card" onclick="toggleContent(this)">
+                <div class="content-card-header">
+                    <h3 class="{% if search_query in content.title %}highlight{% endif %}">{{ content.title }}</h3>
+                    <span class="upside-down-toggle">&#9660;</span>
+                </div>
+                <p>{{ content.content|linebreaks }}</p>
+            </div>
+            {% empty %}
+            <p>No short content found for "{{ search_query }}"</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if results.news %}
+        <div class="content-grid">
+            <h3>News</h3>
+            {% for content in results.news %}
+                <div id="news-{{ content.id }}" class="content-card" onclick="toggleContent(this)"
+                     {% if content.id == highlight_id %} style="background-color: #efefda;"{% endif %}> <!-- Highlight if matched -->
+                    <div class="content-card-header">
+                        <h3>{{ content.title }}</h3>
+                        <span class="upside-down-toggle">&#9660;</span>
+                    </div>
+                    <p>{{ content.content|linebreaks }}</p>
+                </div>
+                {% empty %}
+                <p>No news found for "{{ search_query }}"</p>
+            {% endfor %}
+        </div>
+    
+        {% endif %}
+
+        {% if results.quizzes %}
+        <div class="content-grid">
+            <h3>Quiz</h3>
+            {% for quiz in results.quizzes %}
+            <div class="quiz-card">
+                <h3>{{ quiz.question }}</h3>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, '{{ quiz.correct_answer }}', 'A')">
+                        Option A: {{ quiz.option_a }}
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, '{{ quiz.correct_answer }}', 'B')">
+                        Option B: {{ quiz.option_b }}
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, '{{ quiz.correct_answer }}', 'C')">
+                        Option C: {{ quiz.option_c }}
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, '{{ quiz.correct_answer }}', 'D')">
+                        Option D: {{ quiz.option_d }}
+                    </div>
+                </div>
+                <div class="correct-answer">
+                    Correct Answer: Option {{ quiz.correct_answer }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if results.open_access_resources or results.lis_resources %}
+        <div class="result-section">
+            <h3>Resources</h3>
+            {% for resource in results.open_access_resources %}
+            <div class="result-item" onclick="window.location.href='{{ resource.url }}'">
+                <h4>{{ resource.title }}</h4>
+                <p>Click to access the resource</p>
+            </div>
+            {% endfor %}
+            {% for resource in results.lis_resources %}
+            <div class="result-item" onclick="window.location.href='{{ resource.url }}'">
+                <h4>{{ resource.title }}</h4>
+                <p>Click to access the resource</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    
+    <p>No results found for "{{ query }}"</p>
+    {% endif %}
+</div>
+    <div class="intro-section">
+        <h1>Welcome to EduVerse!</h1>
+        <p>Your one-stop platform for educational resources, exam preparation, and knowledge growth. Dive in to find
+            curated content, engaging quizzes, and up-to-date news!</p>
+    </div>
+
+    <div class="news-card">
+        <h2>Yeh to breaking news hai!</h3>
+            <div class="news-content">
+                <div class="news-items">
+                    {% for news in news_list %}
+                    <div class="news-item">
+                        <a href="{% url 'news' news.id %}">{{ news.title }}</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <h3>Question Papers</h3>
+            <p>Access a collection of previous NET, CSET, and competitive exam papers to boost your preparation.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Short Content</h3>
+            <p>Concise and valuable insights on trending topics, designed to save you time and enhance your knowledge.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>LIS News</h3>
+            <p>Stay updated with the latest in library and information science, handpicked for your interests.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Interactive Quizzes</h3>
+            <p>Challenge yourself with engaging quizzes. Get instant feedback to see how you’re doing!</p>
+        </div>
+
+        <div class="feature">
+            <h3>Open Access Resources</h3>
+            <p>Discover high-quality, freely accessible academic resources to broaden your learning horizon.</p>
+        </div>
+    </div>
+</div>
+<script>
+    function toggleContent(card) {
+        const paragraphs = card.querySelectorAll('p');
+        const toggleIcon = card.querySelector('.upside-down-toggle');
+
+        paragraphs.forEach(p => {
+            if (p.style.display === 'none' || p.style.display === '') {
+                p.style.display = 'block';
+                toggleIcon.innerHTML = '&#9650;';
+                toggleIcon.style.transform = 'rotate(180deg)';
+            } else {
+                p.style.display = 'none';
+                toggleIcon.innerHTML = '&#9660;';
+                toggleIcon.style.transform = 'rotate(0deg)';
+            }
+        });
+    }
+    function checkAnswer(selectedOption, correctAnswer, selectedLabel) {
+        const options = selectedOption.parentElement.querySelectorAll('.option');
+        options.forEach(option => {
+            option.classList.remove('correct', 'incorrect');
+            option.style.pointerEvents = 'none';
+        });
+
+        if (selectedLabel === correctAnswer) {
+            selectedOption.classList.add('correct');
+        } else {
+            selectedOption.classList.add('incorrect');
+            const correctAnswerElement = selectedOption.closest('.quiz-card').querySelector('.correct-answer');
+            correctAnswerElement.style.display = 'block';
+
+            options.forEach(option => {
+                const optionLabel = option.textContent.charAt(7);
+                if (optionLabel === correctAnswer) {
+                    option.classList.add('correct');
+                }
+            });
+        }
+    }
+</script>
+
+{% endblock %}
+

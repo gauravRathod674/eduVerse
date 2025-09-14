@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+
+{% block start %}
+<style>
+    /* Color palette */
+    :root {
+        --primary-color: #FDFEFE; /* Light background */
+        --secondary-color: #DFE4F9; /* Light lavender-blue */
+        --accent-color: #6F47E5; /* Purple */
+        --text-color-dark: #333333; /* Dark text */
+    }
+
+    /* Main container */
+    .container {
+        width: 90%;
+        margin: auto;
+        max-width: 1200px;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: var(--accent-color);
+        margin-bottom: 1.5rem;
+    }
+    
+    .search-form {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .search-form input {
+        padding: 10px;
+        width: 300px;
+        border: 1px solid var(--accent-color);
+        border-radius: 20px;
+        font-size: 1rem;
+    }
+
+    .search-form button {
+        padding: 10px;
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    /* Content grid layout */
+    .content-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    /* Individual content card */
+    .content-card {
+        width: 90%;
+        background-color: var(--secondary-color);
+        border-left: 5px solid var(--accent-color);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        color: var(--text-color-dark);
+        font-size: 1rem;
+        line-height: 1.6;
+        cursor: pointer; /* Change cursor to pointer */
+        display: flex;
+        flex-direction: column; /* Column layout for title and content */
+    }
+
+    .content-card-header {
+        display: flex; /* Use flexbox for the header */
+        justify-content: space-between; /* Space between title and toggle */
+        align-items: center; /* Center vertically */
+    }
+
+    .content-card h3 {
+        font-size: 1.4rem;
+        color: var(--accent-color);
+        margin: 0; /* Remove bottom margin */
+    }
+
+    .upside-down-toggle {
+        cursor: pointer; /* Change cursor to pointer */
+        font-size: 1.4rem; /* Size of the toggle */
+        transition: transform 0.3s ease; /* Transition for rotation */
+        color: var(--accent-color);
+    }
+
+    .content-card p {
+        text-align: justify; /* Justify text for better readability */
+        margin: 0.5rem 0; /* Margin between paragraphs */
+        display: none; /* Initially hide the paragraph */
+    }
+
+    /* Pagination styling */
+    .pagination {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .pagination a {
+        padding: 8px 16px;
+        margin: 0 5px;
+        border: 1px solid var(--accent-color);
+        border-radius: 4px;
+        color: var(--accent-color);
+        text-decoration: none;
+    }
+
+    .pagination a:hover {
+        background-color: rgba(111, 71, 229, 0.1);
+    }
+
+    .pagination .current {
+        padding: 8px 16px;
+        margin: 0 5px;
+        border: 1px solid var(--accent-color);
+        border-radius: 4px;
+        background-color: var(--accent-color);
+        color: white;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .content-card {
+            width: 95%;
+        }
+    }
+</style>
+
+<div class="container">
+    <h2>LIS News</h2>
+    
+    <!-- Search form -->
+    <div class="search-form">
+        <form method="GET" action="{% url 'news' %}">
+            <input type="text" name="search" value="{{ search_query }}" placeholder="Search..." required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="content-grid">
+        {% for content in page_obj %}
+            <div id="news-{{ content.id }}" class="content-card" onclick="toggleContent(this)"
+                 {% if content.id == highlight_id %} style="background-color: #efefda;"{% endif %}> <!-- Highlight if matched -->
+                <div class="content-card-header">
+                    <h3>{{ content.title }}</h3>
+                    <span class="upside-down-toggle">&#9660;</span>
+                </div>
+                <p>{{ content.content|linebreaks }}</p>
+            </div>
+            {% empty %}
+            <p>No news found for "{{ search_query }}"</p>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination controls -->
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">&laquo; first</a>
+                <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+</div>
+
+<script>
+     document.addEventListener("DOMContentLoaded", function() {
+        // Check if there is a specific news item to highlight
+        const highlightedId = "{{ highlight_id }}";
+        if (highlightedId) {
+            const highlightedElement = document.getElementById(`news-${highlightedId}`);
+            if (highlightedElement) {
+                highlightedElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    });
+    function toggleContent(card) {
+        // Find the paragraph element within the clicked card
+        const paragraphs = card.querySelectorAll('p');
+        const toggleIcon = card.querySelector('.upside-down-toggle');
+
+        // Toggle visibility of each paragraph
+        paragraphs.forEach(p => {
+            if (p.style.display === 'none' || p.style.display === '') {
+                p.style.display = 'block'; // Show the paragraph
+                toggleIcon.innerHTML = '&#9650;'; // Change icon to up arrow
+                toggleIcon.style.transform = 'rotate(180deg)'; // Rotate icon
+            } else {
+                p.style.display = 'none'; // Hide the paragraph
+                toggleIcon.innerHTML = '&#9660;'; // Change icon back to down arrow
+                toggleIcon.style.transform = 'rotate(0deg)'; // Reset rotation
+            }
+        });
+    }
+</script>
+
+{% endblock %}

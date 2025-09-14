@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block start %}
+<style>
+    /* Color palette */
+    :root {
+        --primary-color: #FDFEFE; /* Light background */
+        --secondary-color: #DFE4F9; /* Light lavender-blue */
+        --accent-color: #6F47E5; /* Purple */
+        --text-color-dark: #333333; /* Dark text */
+    }
+
+    /* Main container */
+    .container {
+        width: 90%;
+        margin: auto;
+        max-width: 1200px;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: var(--accent-color);
+        margin-bottom: 1.5rem;
+    }
+
+    /* Resources grid layout */
+    .resources-grid {
+        display: flex;
+        flex-wrap: wrap; /* Wrap items to new lines */
+        gap: 20px; /* Space between items */
+        justify-content: center; /* Center align items */
+    }
+
+    /* Individual resource card */
+    .resource-card {
+        background-color: var(--secondary-color);
+        border-left: 5px solid var(--accent-color);
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        color: var(--text-color-dark);
+        font-size: 1rem;
+        line-height: 1.6;
+        cursor: pointer; /* Change cursor to pointer */
+        transition: transform 0.3s; /* Smooth scale on hover */
+        text-align: center; /* Center text */
+        flex: 0 1 calc(30% - 20px); /* Responsive width */
+    }
+
+    .resource-card:hover {
+        transform: scale(1.05); /* Scale up on hover */
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .resource-card {
+            flex: 0 1 calc(45% - 20px); /* Adjust width for smaller screens */
+        }
+    }
+
+    @media (max-width: 480px) {
+        .resource-card {
+            flex: 0 1 100%; /* Full width for mobile */
+        }
+    }
+</style>
+
+<div class="container">
+    <h2>Other Resources</h2>
+    <div class="resources-grid">
+        {% for resource in resources %}
+        <div class="resource-card" onclick="window.location.href='{{ resource.url }}'">
+            <h3>{{ resource.title }}</h3>
+            <p>Click to access the resource</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

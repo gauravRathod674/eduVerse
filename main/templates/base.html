@@ -1,0 +1,534 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduVerse </title>
+    <link rel="icon" href="{% static 'favicon.png' %}" type="image/png">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rIO29Qu6Sk1Z4n2QdEN5W1cSvEE5FPo9mH1FESXutMrEn9tCbQK9k/rpGd0aYMAE" crossorigin="anonymous">
+    <!-- Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        integrity="sha384-k6RqeWeci5ZR/Lv4MR0sA0FfDOMdUlsY1l9gaG6AL1fo4FyT7D9W+oqo58qPp1je" crossorigin="anonymous">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700;800;900&display=swap');
+
+        /* Color palette */
+        :root {
+            --primary-color: #FDFEFE;
+            /* White (60%) */
+            --secondary-color: #DFE4F9;
+            /* Light lavender-blue (30%) */
+            --accent-color: #6F47E5;
+            /* Purple (10%) */
+            --text-color-dark: #333333;
+
+        }
+
+        /* Base styles */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            list-style: none;
+            text-decoration: none;
+            font-family: "Poppins";
+
+            -webkit-user-select: none;
+            /* Chrome, Safari */
+            -moz-user-select: none;
+            /* Firefox */
+            -ms-user-select: none;
+            /* IE10+ */
+            user-select: none;
+            /* Standard */
+
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color-dark);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Header styling */
+        header {
+            width: 80%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-radius: 0 0 10px 10px;
+            margin: 0 auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+        }
+
+        .logo img {
+            width: 120px;
+            height: auto;
+        }
+
+        /* Navbar and links */
+        nav {
+            height: 60px;
+            display: flex;
+            flex-grow: 1;
+            /* Allow nav to grow and fill space */
+            justify-content: space-between;
+            /* Space items out */
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Center items in the list when closed */
+            width: 100%;
+            /* Take full width for centering */
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            color: var(--accent-color);
+            display: block;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        /* Dropdown menu styling */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--secondary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            z-index: 1000;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown .arrow {
+            display: inline-block;
+            margin-left: 5px;
+            transition: transform 0.2s;
+        }
+
+        .dropdown:hover .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Login Button Styling */
+        .login-button {
+            display: inline-block;
+            padding: 10px 15px;
+            /* Match the padding of nav items */
+            margin: 10px 0;
+            /* Add margin to match the spacing of nav items */
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            width: 20%;
+            /* Ensure full width for the button */
+            text-align: center;
+            /* Center the text */
+        }
+
+        .login-button:hover {
+            background-color: #5938b4;
+            /* Slightly darker purple */
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 30px;
+            height: 2px;
+            margin: 6px 0;
+            background-color: var(--accent-color);
+        }
+
+        /* Tab Responsive */
+        @media only screen and (min-width:801px) and (max-width: 1308px) {
+            .logo {
+                display: none;
+            }
+
+            nav ul {
+                display: flex;
+                flex-direction: row;
+                /* Stack items vertically in the dropdown */
+                align-items: flex-start;
+                /* Align items to the left */
+                justify-content: flex-start;
+                /* Align items to the left */
+                width: 100%;
+                /* Ensure full width */
+            }
+
+            nav ul li a {
+                margin-bottom: 5px;
+                padding: 10px 15px;
+                color: var(--accent-color);
+                width: 100%;
+                /* Ensure full width for links */
+            }
+
+            .login-button {
+                margin: 0 auto;
+                width: 170px;
+            }
+
+            .hamburger {
+                display: none;
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media only screen and (max-width: 800px) {
+            header {
+                width: 100%;
+                padding: 0 20px;
+                height: 60px;
+
+            }
+
+            nav {
+                position: absolute;
+                left: -300px;
+                top: 0;
+                z-index: 999;
+                width: 280px;
+                height: 100vh;
+                background: var(--secondary-color);
+                transition: 0.2s;
+                flex-direction: column;
+                /* Change to column for mobile */
+                align-items: flex-start;
+                /* Align items to the left for open state */
+                padding: 20px;
+                /* Add padding for better spacing */
+            }
+
+            #nav_check:checked~nav {
+                left: 0;
+            }
+
+            nav ul {
+                display: flex;
+                flex-direction: column;
+                /* Stack items vertically in the dropdown */
+                align-items: flex-start;
+                /* Align items to the left */
+                justify-content: flex-start;
+                /* Align items to the left */
+                width: 100%;
+                /* Ensure full width */
+            }
+
+            nav ul li a {
+                margin-bottom: 5px;
+                padding: 10px 15px;
+                color: var(--accent-color);
+                width: 100%;
+                /* Ensure full width for links */
+            }
+
+            .login-button {
+                margin: 0 auto;
+                width: 170px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 17px;
+            /* Slightly increased width */
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-color);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background:linear-gradient(transparent,var(--accent-color));
+            border-radius: 10px;
+            /* Inner shadow as border */
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            border: 1px solid var(--accent-color);          
+        }
+
+        .footer {
+            background-color: var(--secondary-color);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1200px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        /* Footer sections */
+        .footer-logo,
+        .footer-links,
+        .footer-contact {
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        .footer-logo img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .footer h4 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .footer p,
+        .footer a {
+            color: var(--text-color-dark);
+            text-decoration: none;
+            margin-bottom: 5px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Footer bottom */
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            padding-top: 20px;
+        }
+
+        .footer-bottom p {
+            color: var(--accent-color);
+        }
+
+        /* Social media icons */
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: var(--accent-color);
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--text-color-dark);
+        }
+
+        /* Responsive styling */
+        @media (max-width: 800px) {
+            .footer-top {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .social-icons a img {
+           width:50px;
+           height: 50px;
+        }
+
+        #black-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: black;
+        z-index: 9999;
+        pointer-events: none;
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="{% static 'logo.png' %} " alt="logo" style="width: 200px;height: 30px;" />
+        </div>
+        <input type="checkbox" id="nav_check" hidden />
+        <nav>
+            <ul>
+                <li><a href="{% url 'home_page' %}" class="active">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">
+                        Question Papers<span class="arrow">&#9660;</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="{% url 'net_papers' %}">NET Papers</a>
+                        <a href="{% url 'gset_papers' %}">G-SET Papers</a>
+                        <a href="{% url 'competitive_papers' %}">Competitive Exam Papers</a>
+                    </div>
+                </li>
+                <li><a href="{% url 'short_content' %}">Short Content</a></li>
+                <li><a href="{% url 'news' %}">LIS News</a></li>
+                <li><a href="{% url 'quiz' %}">Quiz</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">
+                        Resources<span class="arrow">&#9660;</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="{% url 'open_access_resources' %}">Open Access Resources</a>
+                        <a href="{% url 'LIS_resources' %}">LIS Resources</a>
+                    </div>
+                </li>
+                <li><a href="{% url 'other_resources' %}">Other Resources</a></li>
+            </ul>
+        </nav>
+        <label for="nav_check" class="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </label>
+    </header>
+    {% block start %}
+
+    {% endblock %}
+    <footer class="footer">
+        <div class="footer-top">
+            <!-- Logo and About Us -->
+            <div class="footer-logo">
+                <img src="{% static 'logo.png' %}" alt="Logo">
+                <p>EduVerse provides high-quality educational resources to make learning accessible and efficient for
+                    students, educators, and institutions.</p>
+            </div>
+            <!-- Useful Links -->
+            <div class="footer-links">
+                <h4>Useful Links</h4>
+                <ul>
+                    <li><a href="{% url 'home_page' %}" class="active">Home</a></li>
+                    <li> <a href="{% url 'net_papers' %}">NET Papers</a>
+                    </li>
+                    <li> <a href="{% url 'gset_papers' %}">G-SET Papers</a>
+                    </li>
+                    <li> <a href="{% url 'competitive_papers' %}">Competitive Exam Papers</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>More Links</h4>
+                <ul>
+                    <li><a href="{% url 'quiz' %}">Quiz</a></li>
+                    <li><a href="{% url 'news' %}">LIS News</a></li>
+                    <li><a href="{% url 'short_content' %}">Short Content</a></li>
+                    <li> <a href="{% url 'LIS_resources' %}">LIS Resources</a>
+                    <li> <a href="{% url 'open_access_resources' %}">Open Access Resources</a>
+                    </li>
+                    </li>
+                </ul>
+            </div>
+            <!-- Contact Us -->
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Email: contact@example.com</p>
+                <p>Phone: +123 456 7890</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 EduVerse. All rights reserved. Admin: Kinjal Parmar | Developer: Gaurav Rathod. Powered by
+                Django.</p>
+            <div class="social-icons">
+                <a href="#"><img src="{% static 'linkedin.png' %}" alt="Logo"></a>
+                <a href="w"><img src="{% static 'instagram.png' %}" alt="Logo"></a>
+                <a href="#"><img src="{% static 'youtube.png' %}" alt="Logo"></a>
+                <a href="#"><img src="{% static 'linkedin.png' %}" alt="Logo"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"
+        integrity="sha384-Q98ZzMGKXlvb5hxS/E56ogc3pF9t5JAkAM9kLvN5WZqzBXB8xNhP7V8sTf4k1Zg+"
+        crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        // Disable Right-Click (context menu)
+        document.addEventListener("contextmenu", function (e) {
+            e.preventDefault();
+            // alert("Right-click is disabled.");
+        });
+    
+        // Detect Developer Tools (Prevent F12, Ctrl+Shift+I, etc.)
+        document.addEventListener("keydown", function (e) {
+            if (
+                e.key === "F12" || 
+                (e.ctrlKey && e.shiftKey && e.key === "I") || // Ctrl+Shift+I
+                (e.ctrlKey && e.shiftKey && e.key === "J") || // Ctrl+Shift+J
+                (e.ctrlKey && e.key === "U") // Ctrl+U
+            ) {
+                e.preventDefault();
+                // alert("Developer tools are disabled.");
+            }
+        });
+    </script>
+    
+</body>
+
+</html>
